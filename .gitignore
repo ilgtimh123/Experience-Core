@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.pem
+*.key
+*.crt
+*.log
+*.sqlite*
+*.db
+*.zip
+quarantine/
+runtime/
+secrets/
+credentials/
+logs/

@@ -1,0 +1,610 @@
+[
+  {
+    "id": "v3-local-affiliate-link-audit",
+    "kind": "local-workflow",
+    "version": 3,
+    "name": "affiliate link audit",
+    "group": "affiliate",
+    "keywords": "affiliate link tracking UTM disclosure kiểm tra link",
+    "steps": [
+      "Chỉ dùng link chương trình được cấp phép",
+      "Gắn tham số theo quy định và kiểm tra redirect an toàn",
+      "Đặt disclosure dễ thấy, không tự click tạo chuyển đổi"
+    ],
+    "acceptance": "Danh sách link có ghi nhận kiểm thử",
+    "provenance": "wordpress",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v3-local-affiliate-unit-economics",
+    "kind": "local-workflow",
+    "version": 3,
+    "name": "affiliate unit economics",
+    "group": "affiliate",
+    "keywords": "affiliate hoa hồng EPC conversion hoàn hàng",
+    "steps": [
+      "Thu thập click, đơn đã duyệt, hoa hồng thực và hoàn hủy",
+      "Tách tiền dự kiến khỏi thực nhận; tính EPC từ click hợp lệ",
+      "Tính chi phí nội dung và traffic, không suy diễn từ 1 đơn"
+    ],
+    "acceptance": "Bảng kết quả kỳ đo có chứng từ",
+    "provenance": "libreoffice",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v3-local-article-qa",
+    "kind": "local-workflow",
+    "version": 3,
+    "name": "article qa",
+    "group": "seo",
+    "keywords": "bài blog SEO kiểm tra nội dung facts nguồn",
+    "steps": [
+      "Đối chiếu claim với nguồn gốc, thêm ngày dữ liệu",
+      "Kiểm tra tiêu đề, heading, ảnh alt và tính hữu ích",
+      "Soát trùng, nội dung sai và link hỏng trước duyệt"
+    ],
+    "acceptance": "Bài gốc có nguồn, QA và lịch cập nhật",
+    "provenance": "wordpress",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v3-local-assessment-qa",
+    "kind": "local-workflow",
+    "version": 3,
+    "name": "assessment qa",
+    "group": "education",
+    "keywords": "rubric quiz đánh giá học sinh test năng lực",
+    "steps": [
+      "Xác định bằng chứng năng lực và thang đánh giá",
+      "Thử rubric bằng sản phẩm mẫu, kiểm tra tiêu chí không mơ hồ",
+      "Đánh giá nhất quán, không ghi dữ liệu cá nhân khi không cần"
+    ],
+    "acceptance": "Rubric và ví dụ chấm",
+    "provenance": "libreoffice",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v3-local-batch-idempotence",
+    "kind": "local-workflow",
+    "version": 3,
+    "name": "batch idempotence",
+    "group": "operations",
+    "keywords": "pipeline batch idempotent checkpoint retry duplicate",
+    "steps": [
+      "Dùng ID công việc duy nhất và manifest đầu vào",
+      "Lưu checkpoint, giới hạn retry và không lặp tác dụng phụ",
+      "Kiểm tra chạy lại cùng input, giữ log nguyên nhân lỗi"
+    ],
+    "acceptance": "Batch chạy lại an toàn, không tạo bản sao",
+    "provenance": "fastapi",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v3-local-catalog-quality",
+    "kind": "local-workflow",
+    "version": 3,
+    "name": "catalog quality",
+    "group": "ecommerce",
+    "keywords": "ecommerce catalog SKU attribute image variant QA",
+    "steps": [
+      "Kiểm tra SKU trùng và thông số thiếu",
+      "So sánh ảnh, biến thể, giá và mô tả với nguồn thật",
+      "Khóa mặt hàng lỗi khỏi gói đăng cho đến khi được duyệt"
+    ],
+    "acceptance": "Báo cáo lỗi catalog",
+    "provenance": "medusa",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v3-local-comparison-buying-guide",
+    "kind": "local-workflow",
+    "version": 3,
+    "name": "comparison buying guide",
+    "group": "affiliate",
+    "keywords": "affiliate so sánh sản phẩm hướng dẫn mua buying guide",
+    "steps": [
+      "Chọn tiêu chí theo nhu cầu khách, không ưu tiên hoa hồng",
+      "Đối chiếu thông số và giá có thời điểm",
+      "Nêu nhược điểm và công bố quan hệ tiếp thị"
+    ],
+    "acceptance": "Bài so sánh cân bằng có nguồn",
+    "provenance": "wordpress",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v3-local-competitor-gap",
+    "kind": "local-workflow",
+    "version": 3,
+    "name": "competitor gap",
+    "group": "market",
+    "keywords": "đối thủ cạnh tranh khoảng trống competitor",
+    "steps": [
+      "Chọn các giải pháp cùng phân khúc",
+      "So sánh giá, tính năng, hạn chế từ nguồn công khai",
+      "Xác định điểm khác biệt khả thi, không sao chép thiết kế"
+    ],
+    "acceptance": "Ma trận đối thủ có ngày và nguồn",
+    "provenance": "libreoffice",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v3-local-content-repurpose",
+    "kind": "local-workflow",
+    "version": 3,
+    "name": "content repurpose",
+    "group": "creator",
+    "keywords": "repurpose podcast YouTube video clip cắt ngắn",
+    "steps": [
+      "Chỉ dùng nội dung người dùng sở hữu hoặc được phép",
+      "Chọn đoạn có nghĩa độc lập, tạo caption đã rà",
+      "Xuất tỷ lệ phù hợp mỗi kênh; không tự đăng hàng loạt"
+    ],
+    "acceptance": "Gói clip gốc và manifest",
+    "provenance": "ffmpeg",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v3-local-content-rights-register",
+    "kind": "local-workflow",
+    "version": 3,
+    "name": "content rights register",
+    "group": "creator",
+    "keywords": "bản quyền copyright license âm thanh ảnh font video",
+    "steps": [
+      "Ghi nguồn, tác giả, loại quyền và điều kiện thương mại",
+      "Cách ly tài sản thiếu bằng chứng quyền",
+      "Kiểm tra lại trước xuất bản, giữ giấy phép kèm gói"
+    ],
+    "acceptance": "Manifest quyền sử dụng và tài sản bị chặn",
+    "provenance": "libreoffice",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v3-local-conversion-funnel",
+    "kind": "local-workflow",
+    "version": 3,
+    "name": "conversion funnel",
+    "group": "growth",
+    "keywords": "funnel chuyển đổi event analytics CTR conversion",
+    "steps": [
+      "Xác định sự kiện và mẫu số hợp lệ",
+      "Đo theo kỳ, tránh đếm trùng và tôn trọng quyền riêng tư",
+      "Xác định điểm rơi và giả thuyết sửa"
+    ],
+    "acceptance": "Funnel có định nghĩa và dữ liệu",
+    "provenance": "matomo",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v3-local-demand-evidence",
+    "kind": "local-workflow",
+    "version": 3,
+    "name": "demand evidence",
+    "group": "market",
+    "keywords": "nghiên cứu thị trường nhu cầu demand",
+    "steps": [
+      "Xác định khách và vấn đề cụ thể",
+      "Thu thập tối thiểu ba dấu hiệu nhu cầu có nguồn, ngày và độ tin cậy",
+      "Phân biệt lời nói và hành vi mua, ghi giả thuyết có thể bác bỏ"
+    ],
+    "acceptance": "Bảng nhu cầu có nguồn và giả thuyết kiểm chứng",
+    "provenance": "libreoffice",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v3-local-digital-demand-template",
+    "kind": "local-workflow",
+    "version": 3,
+    "name": "digital demand template",
+    "group": "digital",
+    "keywords": "template sản phẩm số nhu cầu Excel PDF ebook",
+    "steps": [
+      "Chọn vấn đề cụ thể với đầu vào và đầu ra sử dụng được",
+      "Xây template gốc kèm dữ liệu mẫu và hướng dẫn",
+      "Thử với dữ liệu hợp lệ/lỗi và làm bản demo"
+    ],
+    "acceptance": "Template, guide và bộ kiểm thử",
+    "provenance": "libreoffice",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v3-local-digital-release",
+    "kind": "local-workflow",
+    "version": 3,
+    "name": "digital release",
+    "group": "digital",
+    "keywords": "đóng gói phát hành version zip checksum sản phẩm số",
+    "steps": [
+      "Đặt version, manifest, điều khoản sử dụng và changelog",
+      "Kiểm tra file mở được, không chứa bí mật",
+      "Tạo checksum, hướng dẫn nâng cấp và quy trình nội bộ hoàn tiền"
+    ],
+    "acceptance": "Gói phát hành có checksum",
+    "provenance": "libreoffice",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v3-local-digital-support",
+    "kind": "local-workflow",
+    "version": 3,
+    "name": "digital support",
+    "group": "digital",
+    "keywords": "hỗ trợ khách hàng sản phẩm số FAQ troubleshooting",
+    "steps": [
+      "Ghi lỗi theo phiên bản, loại môi trường và bước tái hiện",
+      "Viết FAQ và workaround đã kiểm chứng",
+      "Phân loại lỗi nghiêm trọng, phát hành bản sửa có test"
+    ],
+    "acceptance": "FAQ và lịch sửa lỗi",
+    "provenance": "libreoffice",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v3-local-evidence-learning",
+    "kind": "local-workflow",
+    "version": 3,
+    "name": "evidence learning",
+    "group": "operations",
+    "keywords": "AI tích lũy kinh nghiệm evidence incident lessons learned",
+    "steps": [
+      "Tách nhiệm vụ, giả thuyết, kết quả và nhãn thực nghiệm",
+      "Lưu bằng chứng trong thư mục cho phép và mã hash",
+      "Ghi bài học cần duyệt; không tự nâng quyền hay biến dự báo thành sự thật"
+    ],
+    "acceptance": "Bản ghi bằng chứng và trạng thái",
+    "provenance": "libreoffice",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v3-local-experiment-log",
+    "kind": "local-workflow",
+    "version": 3,
+    "name": "experiment log",
+    "group": "growth",
+    "keywords": "A/B experiment nhật ký thử nghiệm KPI sample",
+    "steps": [
+      "Đăng ký giả thuyết và tiêu chí trước khi thử",
+      "Chỉ thay một biến chính, ghi ngữ cảnh và cỡ mẫu",
+      "Đánh giá kết quả không chọn lọc, ghi bất định"
+    ],
+    "acceptance": "Biên bản thực nghiệm có dữ liệu",
+    "provenance": "matomo",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v3-local-freelance-handoff",
+    "kind": "local-workflow",
+    "version": 3,
+    "name": "freelance handoff",
+    "group": "freelance",
+    "keywords": "freelance nghiệm thu file bàn giao checklist",
+    "steps": [
+      "Đối chiếu đầu ra với tiêu chí đã thống nhất",
+      "Đóng gói nguồn, file xuất, hướng dẫn và quyền",
+      "Ghi điểm chưa đạt và yêu cầu xác nhận nghiệm thu"
+    ],
+    "acceptance": "Bộ bàn giao có kiểm tra",
+    "provenance": "libreoffice",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v3-local-freelance-portfolio",
+    "kind": "local-workflow",
+    "version": 3,
+    "name": "freelance portfolio",
+    "group": "freelance",
+    "keywords": "portfolio freelance case study dự án mẫu",
+    "steps": [
+      "Chọn dự án được phép công bố, không bịa khách hàng",
+      "Trình bày vấn đề, quy trình và kết quả kiểm chứng",
+      "Ẩn dữ liệu riêng tư, tạo link demo an toàn"
+    ],
+    "acceptance": "Case study thật, quyền công bố rõ",
+    "provenance": "wordpress",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v3-local-freelance-scope",
+    "kind": "local-workflow",
+    "version": 3,
+    "name": "freelance scope",
+    "group": "freelance",
+    "keywords": "freelance báo giá scope brief revision bàn giao",
+    "steps": [
+      "Xác định deliverable, mốc, số vòng sửa và phụ thuộc",
+      "Ước lượng giờ và chi phí có giả định, chốt quyền tài sản",
+      "Chỉ cam kết sau khi người dùng duyệt điều khoản"
+    ],
+    "acceptance": "Brief và phạm vi rõ ràng",
+    "provenance": "libreoffice",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v3-local-income-reconciliation",
+    "kind": "local-workflow",
+    "version": 3,
+    "name": "income reconciliation",
+    "group": "operations",
+    "keywords": "doanh thu lợi nhuận thật chứng từ payout income",
+    "steps": [
+      "Tách doanh thu đã thực hiện, tiền chờ, hoàn hủy và chi phí",
+      "Đối chiếu từng nguồn với chứng từ, tránh đếm hai lần",
+      "Ghi kỳ đo, đơn vị và thiếu sót, không ghi thành công khi chưa xác minh"
+    ],
+    "acceptance": "Bảng thu chi đối soát",
+    "provenance": "libreoffice",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v3-local-keyword-intent",
+    "kind": "local-workflow",
+    "version": 3,
+    "name": "keyword intent",
+    "group": "seo",
+    "keywords": "SEO keyword từ khóa ý định tìm kiếm",
+    "steps": [
+      "Chọn chủ đề từ nhu cầu thực",
+      "Phân nhóm thông tin, so sánh và giao dịch",
+      "Ưu tiên truy vấn có thể đáp ứng bằng nội dung hữu ích"
+    ],
+    "acceptance": "Bản đồ keyword-intent và URL dự kiến",
+    "provenance": "wordpress",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v3-local-microcourse-outline",
+    "kind": "local-workflow",
+    "version": 3,
+    "name": "microcourse outline",
+    "group": "education",
+    "keywords": "khóa học online giáo dục bài học microcourse",
+    "steps": [
+      "Chọn năng lực và đối tượng học",
+      "Thiết kế mục tiêu, hoạt động, ví dụ và bài tập theo trình tự",
+      "Thử với người học tình nguyện, sửa theo phản hồi"
+    ],
+    "acceptance": "Đề cương khóa học và bài mẫu",
+    "provenance": "libreoffice",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v3-local-offer-validation",
+    "kind": "local-workflow",
+    "version": 3,
+    "name": "offer validation",
+    "group": "market",
+    "keywords": "kiểm chứng ý tưởng bán hàng MVP offer",
+    "steps": [
+      "Định nghĩa lời hứa, khách hàng và phạm vi bàn giao",
+      "Làm mẫu tối thiểu và hỏi phản hồi tự nguyện",
+      "Đo hành vi quan tâm thực tế, không giả định doanh thu"
+    ],
+    "acceptance": "Biên bản thử nghiệm và quyết định tiếp tục/dừng",
+    "provenance": "libreoffice",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v3-local-opt-in-email",
+    "kind": "local-workflow",
+    "version": 3,
+    "name": "opt in email",
+    "group": "growth",
+    "keywords": "email marketing opt-in newsletter unsubscribe",
+    "steps": [
+      "Thu thập đồng ý rõ ràng và giới hạn mục đích",
+      "Soạn nội dung hữu ích, danh tính người gửi và hủy đăng ký",
+      "Chỉ gửi sau duyệt, tôn trọng opt-out"
+    ],
+    "acceptance": "Mẫu email và checklist consent",
+    "provenance": "wordpress",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v3-local-order-reconciliation",
+    "kind": "local-workflow",
+    "version": 3,
+    "name": "order reconciliation",
+    "group": "ecommerce",
+    "keywords": "ecommerce đối soát order payment refund tồn kho",
+    "steps": [
+      "Chuẩn hóa ID đơn và trạng thái thanh toán",
+      "Đối chiếu tổng phí, hoàn tiền, hàng giao, chống đếm đôi",
+      "Đưa sai lệch vào danh sách review, không tự sửa giao dịch"
+    ],
+    "acceptance": "Bảng đối soát và ngoại lệ",
+    "provenance": "medusa",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v3-local-portfolio-prioritize",
+    "kind": "local-workflow",
+    "version": 3,
+    "name": "portfolio prioritize",
+    "group": "operations",
+    "keywords": "ưu tiên dự án opportunity scoring chi phí nguồn lực",
+    "steps": [
+      "Liệt kê nhu cầu, khả năng thực thi, chi phí và bằng chứng",
+      "Chấm theo tiêu chí có trọng số công khai, ghi bất định",
+      "Chọn thử nghiệm nhỏ, không coi điểm số là bảo đảm doanh thu"
+    ],
+    "acceptance": "Bảng ưu tiên và kế hoạch kiểm chứng",
+    "provenance": "libreoffice",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v3-local-saas-api-contract",
+    "kind": "local-workflow",
+    "version": 3,
+    "name": "saas api contract",
+    "group": "saas",
+    "keywords": "SaaS FastAPI API validation schema test",
+    "steps": [
+      "Định nghĩa request/response và lỗi rõ ràng",
+      "Kiểm tra đầu vào, auth và rate limit tại môi trường thử",
+      "Viết regression cho lỗi biên và dữ liệu giả"
+    ],
+    "acceptance": "API contract và bộ test",
+    "provenance": "fastapi",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v3-local-saas-cost-meter",
+    "kind": "local-workflow",
+    "version": 3,
+    "name": "saas cost meter",
+    "group": "saas",
+    "keywords": "SaaS unit economics cost per request hosting usage",
+    "steps": [
+      "Đo chi phí compute, storage và hỗ trợ bằng số liệu thực",
+      "Tách chi phí cố định và biến đổi",
+      "Tính cost per request/khách, ghi giới hạn miễn phí đã xác minh"
+    ],
+    "acceptance": "Bảng chi phí có đơn vị và nguồn",
+    "provenance": "libreoffice",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v3-local-saas-problem-mvp",
+    "kind": "local-workflow",
+    "version": 3,
+    "name": "saas problem mvp",
+    "group": "saas",
+    "keywords": "SaaS MVP API nhu cầu tính năng roadmap",
+    "steps": [
+      "Xác định use case và người dùng mục tiêu",
+      "Thiết kế luồng nhỏ nhất và tiêu chí thất bại",
+      "Dựng thử trên dữ liệu giả, không mở public khi chưa duyệt"
+    ],
+    "acceptance": "MVP brief và test plan",
+    "provenance": "fastapi",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v3-local-saas-release-gate",
+    "kind": "local-workflow",
+    "version": 3,
+    "name": "saas release gate",
+    "group": "saas",
+    "keywords": "SaaS deploy rollback test staging uptime",
+    "steps": [
+      "Kiểm tra test, backup và migration ở staging",
+      "Chuẩn bị rollback, health check và changelog",
+      "Chỉ phát hành production khi được duyệt, theo dõi lỗi"
+    ],
+    "acceptance": "Checklist release và rollback",
+    "provenance": "fastapi",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v3-local-saas-tenant-isolation",
+    "kind": "local-workflow",
+    "version": 3,
+    "name": "saas tenant isolation",
+    "group": "saas",
+    "keywords": "SaaS tenant phân quyền bảo mật dữ liệu",
+    "steps": [
+      "Xác định ranh giới tenant và quyền theo vai trò",
+      "Dùng test tài khoản giả với truy cập chéo bị từ chối",
+      "Ghi kết quả kiểm tra, không thu thập bí mật người dùng"
+    ],
+    "acceptance": "Bộ test tenant isolation",
+    "provenance": "fastapi",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v3-local-short-hook-test",
+    "kind": "local-workflow",
+    "version": 3,
+    "name": "short hook test",
+    "group": "creator",
+    "keywords": "TikTok Shorts Reels hook retention thử nghiệm",
+    "steps": [
+      "Tạo hai hook khác nhau nhưng cùng nội dung trung thực",
+      "Giữ phần thân và CTA tương đương",
+      "So sánh retention khi có đủ dữ liệu, ghi nguồn"
+    ],
+    "acceptance": "Kết quả A/B có mẫu và giới hạn",
+    "provenance": "matomo",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v3-local-sku-margin",
+    "kind": "local-workflow",
+    "version": 3,
+    "name": "sku margin",
+    "group": "ecommerce",
+    "keywords": "Shopee SKU giá vốn phí shipping lợi nhuận margin",
+    "steps": [
+      "Nhập giá bán, giá vốn, phí sàn, vận chuyển và hoàn hủy thật",
+      "Tính lãi ròng từng SKU theo kỳ, không bỏ sót phí",
+      "Đối chiếu đơn và khoản đối soát trước báo cáo"
+    ],
+    "acceptance": "Bảng SKU margin có chứng từ",
+    "provenance": "libreoffice",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v3-local-technical-seo",
+    "kind": "local-workflow",
+    "version": 3,
+    "name": "technical seo",
+    "group": "seo",
+    "keywords": "technical SEO sitemap canonical robots indexing",
+    "steps": [
+      "Kiểm tra HTML, status, canonical, sitemap và robots trên website có quyền",
+      "Phân biệt lỗi indexability với chất lượng nội dung",
+      "Ghi lỗi và thử bản staging trước thay đổi"
+    ],
+    "acceptance": "Danh sách lỗi có URL và kiểm chứng",
+    "provenance": "wordpress",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v3-local-topic-cluster",
+    "kind": "local-workflow",
+    "version": 3,
+    "name": "topic cluster",
+    "group": "seo",
+    "keywords": "SEO blog nội dung cluster internal link",
+    "steps": [
+      "Lập bài trụ cột và bài hỗ trợ không trùng",
+      "Nêu câu hỏi cần giải quyết và nguồn từng bài",
+      "Liên kết nội bộ có ngữ cảnh, tránh doorway pages"
+    ],
+    "acceptance": "Sơ đồ cụm chủ đề và tiêu chí duyệt",
+    "provenance": "wordpress",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v3-local-worksheet-library",
+    "kind": "local-workflow",
+    "version": 3,
+    "name": "worksheet library",
+    "group": "education",
+    "keywords": "phiếu học tập bài tập đáp án teaching worksheet",
+    "steps": [
+      "Soạn câu hỏi gốc theo mục tiêu và trình độ",
+      "Đặt đáp án, hướng dẫn giải và mức độ",
+      "Rà tính đúng và khả năng in, không sao chép tài liệu có bản quyền"
+    ],
+    "acceptance": "Bộ phiếu và đáp án đã rà",
+    "provenance": "libreoffice",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v3-local-youtube-channel-format",
+    "kind": "local-workflow",
+    "version": 3,
+    "name": "youtube channel format",
+    "group": "creator",
+    "keywords": "YouTube format nội dung kênh script tập",
+    "steps": [
+      "Chọn format lặp lại có ích cho một nhóm khán giả",
+      "Lập backlog, kịch bản, shot list và tiêu chí QA",
+      "Đánh giá retention theo dữ liệu thực sau khi người dùng đăng"
+    ],
+    "acceptance": "Format, pilot brief, danh mục quyền media",
+    "provenance": "ffmpeg",
+    "status": "manual-review-only"
+  }
+]

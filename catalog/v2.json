@@ -1,0 +1,706 @@
+[
+  {
+    "id": "v2-local-affiliate-product-review",
+    "kind": "local-workflow",
+    "version": 2,
+    "name": "affiliate product review",
+    "group": "commerce",
+    "keywords": "affiliate review sản phẩm TikTok kiếm tiền video bán hàng",
+    "steps": [
+      "Kiểm tra sản phẩm, giá và thông tin thực tế",
+      "Dựng vấn đề, demo và hạn chế; công bố liên kết tiếp thị",
+      "Kiểm tra link, CTA, lý do mua và không bịa trải nghiệm"
+    ],
+    "acceptance": "Video review và mô tả có disclosure",
+    "provenance": "mltframework/shotcut",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v2-local-animatic-timing",
+    "kind": "local-workflow",
+    "version": 2,
+    "name": "animatic timing",
+    "group": "film",
+    "keywords": "animatic phân cảnh timeline nhịp phim frame timing",
+    "steps": [
+      "Gán thời lượng từng shot và nhịp chuyển cảnh",
+      "Ghép ảnh storyboard với marker thời gian",
+      "Xem nháp liên tục, loại shot dư và khóa shot list"
+    ],
+    "acceptance": "Animatic có timecode và tổng thời lượng",
+    "provenance": "blender/blender",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v2-local-asset-batch",
+    "kind": "local-workflow",
+    "version": 2,
+    "name": "asset batch",
+    "group": "graphic",
+    "keywords": "batch resize watermark ảnh theo lô",
+    "steps": [
+      "Tách đầu vào và thư mục đầu ra mới",
+      "Dùng quy tắc tên tệp, kích thước và alpha nhất quán",
+      "Kiểm tra mẫu và đếm số tệp, không ghi đè ảnh gốc"
+    ],
+    "acceptance": "Manifest đầu ra và bản preview",
+    "provenance": "python-pillow/Pillow",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v2-local-audio-post",
+    "kind": "local-workflow",
+    "version": 2,
+    "name": "audio post",
+    "group": "video",
+    "keywords": "âm thanh video loudness thoại noise mix podcast",
+    "steps": [
+      "Giữ bản gốc và phân loại thoại/nhạc do người dùng có quyền dùng",
+      "Đo peak và loudness, giảm clipping và cân bằng âm lượng",
+      "Kiểm tra sync, nghe mẫu đầu/giữa/cuối"
+    ],
+    "acceptance": "Audio master không clipping; không chèn nhạc chưa có quyền",
+    "provenance": "FFmpeg/FFmpeg",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v2-local-blender-material",
+    "kind": "local-workflow",
+    "version": 2,
+    "name": "blender material",
+    "group": "engineering",
+    "keywords": "texture vật liệu UV PBR render sản phẩm",
+    "steps": [
+      "Chuẩn hóa UV và scale",
+      "Thiết lập roughness, metallic và texture do người dùng cung cấp",
+      "Dùng ánh sáng trung tính và so sánh render với brief"
+    ],
+    "acceptance": "Ảnh render + scene; không mất texture",
+    "provenance": "blender/blender",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v2-local-blender-mesh",
+    "kind": "local-workflow",
+    "version": 2,
+    "name": "blender mesh",
+    "group": "engineering",
+    "keywords": "Blender mesh STL mô hình 3D in 3D",
+    "steps": [
+      "Chọn kích thước và đơn vị",
+      "Tạo hình từ primitive hoặc ảnh người dùng, áp dụng scale",
+      "Kiểm tra non-manifold, normal và giao cắt trước xuất STL"
+    ],
+    "acceptance": "STL kín, kích thước đúng, không lỗi topology",
+    "provenance": "blender/blender",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v2-local-blender-rig",
+    "kind": "local-workflow",
+    "version": 2,
+    "name": "blender rig",
+    "group": "engineering",
+    "keywords": "rigging xương nhân vật animation pose keyframe",
+    "steps": [
+      "Tách mesh và thiết lập xương theo khớp",
+      "Weight paint và kiểm tra biến dạng ở pose cực trị",
+      "Lưu clip keyframe riêng, bake nếu cần xuất"
+    ],
+    "acceptance": "Rig có thể pose, không biến dạng bất thường",
+    "provenance": "blender/blender",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v2-local-brand-kit",
+    "kind": "local-workflow",
+    "version": 2,
+    "name": "brand kit",
+    "group": "graphic",
+    "keywords": "branding logo banner màu typography nhận diện",
+    "steps": [
+      "Xác định khách hàng và tính cách thương hiệu",
+      "Tạo palette, font có quyền sử dụng và khoảng trống",
+      "Kiểm tra logo đơn sắc, kích thước nhỏ và nền tối"
+    ],
+    "acceptance": "Bộ nhận diện nhất quán và tài sản nguồn",
+    "provenance": "KDE/krita",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v2-local-cad-parametric",
+    "kind": "local-workflow",
+    "version": 2,
+    "name": "cad parametric",
+    "group": "engineering",
+    "keywords": "CAD tham số FreeCAD cơ khí STEP kích thước dung sai",
+    "steps": [
+      "Xác định đơn vị, mặt chuẩn và kích thước chức năng",
+      "Tạo sketch ràng buộc, pad/pocket và fillet theo thứ tự",
+      "Xuất STEP và kiểm tra lại kích thước, body kín"
+    ],
+    "acceptance": "STEP + bảng kích thước; sketch không thiếu ràng buộc chức năng",
+    "provenance": "FreeCAD/FreeCAD",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v2-local-cad-print-tolerance",
+    "kind": "local-workflow",
+    "version": 2,
+    "name": "cad print tolerance",
+    "group": "engineering",
+    "keywords": "in 3d lắp ghép dung sai prototype",
+    "steps": [
+      "Xác định khe hở theo máy/vật liệu, không đoán dung sai tuyệt đối",
+      "Tạo mẫu đo nhỏ trước bản đầy đủ",
+      "Kiểm tra bề dày thành, hướng in và mặt lắp"
+    ],
+    "acceptance": "Mẫu fit-test và thông số đo",
+    "provenance": "FreeCAD/FreeCAD",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v2-local-cinematic-camera",
+    "kind": "local-workflow",
+    "version": 2,
+    "name": "cinematic camera",
+    "group": "film",
+    "keywords": "cinematic camera dựng phim chuyển động camera 3d góc quay",
+    "steps": [
+      "Chọn tiêu cự, bố cục và blocking",
+      "Keyframe chuyển động máy quay, preview tốc độ thấp",
+      "Kiểm tra continuity, parallax và không cắt xuyên vật thể"
+    ],
+    "acceptance": "Shot preview và thông số camera",
+    "provenance": "blender/blender",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v2-local-color-consistency",
+    "kind": "local-workflow",
+    "version": 2,
+    "name": "color consistency",
+    "group": "video",
+    "keywords": "color grading correction màu phim LUT",
+    "steps": [
+      "Xác định color space và exposure shot",
+      "Cân bằng trắng và contrast trước look",
+      "So sánh shot nối nhau, tránh clipping và màu da sai"
+    ],
+    "acceptance": "Bản before/after và scope",
+    "provenance": "KDE/kdenlive",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v2-local-comfy-image",
+    "kind": "local-workflow",
+    "version": 2,
+    "name": "comfy image",
+    "group": "generative",
+    "keywords": "tạo ảnh AI ComfyUI local workflow prompt seed",
+    "steps": [
+      "Chọn checkpoint có giấy phép thương mại phù hợp và ghi lại hash",
+      "Dùng prompt mô tả gốc, seed và kích thước hợp VRAM",
+      "Tạo bản nháp, kiểm tra sai lệch hình và source quyền sử dụng"
+    ],
+    "acceptance": "Ảnh + workflow JSON + model/license manifest",
+    "provenance": "Comfy-Org/ComfyUI",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v2-local-content-calendar",
+    "kind": "local-workflow",
+    "version": 2,
+    "name": "content calendar",
+    "group": "commerce",
+    "keywords": "lịch nội dung content calendar YouTube Facebook TikTok",
+    "steps": [
+      "Chọn nhóm khách và mục tiêu từng tuần",
+      "Ghi format, hook, kênh và deadline theo lô",
+      "Duyệt claim, quyền tài sản và kết quả sau đăng"
+    ],
+    "acceptance": "Lịch nội dung có trạng thái và tiêu chí",
+    "provenance": "libreoffice/core",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v2-local-creative-ab",
+    "kind": "local-workflow",
+    "version": 2,
+    "name": "creative ab",
+    "group": "commerce",
+    "keywords": "marketing quảng cáo A/B testing creative CTR conversion",
+    "steps": [
+      "Đặt giả thuyết và một biến thay đổi",
+      "Thiết kế 2 biến thể dựa trên thông tin thật, cùng mục tiêu",
+      "So sánh dữ liệu đủ mẫu, không kết luận từ số liệu thiếu"
+    ],
+    "acceptance": "Bảng thử nghiệm, phiên bản và chỉ số",
+    "provenance": "penpot/penpot",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v2-local-design-system",
+    "kind": "local-workflow",
+    "version": 2,
+    "name": "design system",
+    "group": "ui",
+    "keywords": "design system component token typography accessibility",
+    "steps": [
+      "Xây token màu, spacing, type và trạng thái",
+      "Tạo component tái sử dụng, focus/hover/disabled rõ ràng",
+      "Kiểm tra độ tương phản, bàn phím và breakpoint"
+    ],
+    "acceptance": "Bộ component có tài liệu và test",
+    "provenance": "penpot/penpot",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v2-local-diffusers-inpaint",
+    "kind": "local-workflow",
+    "version": 2,
+    "name": "diffusers inpaint",
+    "group": "generative",
+    "keywords": "AI ảnh inpainting chỉnh sửa mask image to image",
+    "steps": [
+      "Kiểm tra quyền ảnh và checkpoint",
+      "Dùng mask giới hạn vùng, giữ bản gốc và seed",
+      "So sánh vùng không chỉnh, kiểm tra lỗi vật thể"
+    ],
+    "acceptance": "Ảnh sửa + mask + provenance",
+    "provenance": "huggingface/diffusers",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v2-local-digital-product-bundle",
+    "kind": "local-workflow",
+    "version": 2,
+    "name": "digital product bundle",
+    "group": "commerce",
+    "keywords": "sản phẩm số template ebook PDF bán online bundle",
+    "steps": [
+      "Xác định nhu cầu và dạng file bàn giao",
+      "Tạo tài liệu gốc, hướng dẫn, giấy phép và bản preview",
+      "Mở từng tệp, kiểm tra phiên bản và mô tả bán hàng"
+    ],
+    "acceptance": "Gói sản phẩm số kiểm tra được",
+    "provenance": "libreoffice/core",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v2-local-docx-template",
+    "kind": "local-workflow",
+    "version": 2,
+    "name": "docx template",
+    "group": "document",
+    "keywords": "Word DOCX template báo cáo tài liệu sản phẩm số",
+    "steps": [
+      "Xây style heading, page setup và bảng nhất quán",
+      "Điền nội dung có nguồn, tránh hard-code thông tin cá nhân",
+      "Mở lại, kiểm tra pagination và ký tự tiếng Việt"
+    ],
+    "acceptance": "DOCX có style và nội dung hoàn chỉnh",
+    "provenance": "python-openxml/python-docx",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v2-local-editable-pptx",
+    "kind": "local-workflow",
+    "version": 2,
+    "name": "editable pptx",
+    "group": "document",
+    "keywords": "PowerPoint slide presentation thuyết trình editable",
+    "steps": [
+      "Xác định thông điệp mỗi slide và bằng chứng",
+      "Dùng shape, chart và text có thể chỉnh sửa",
+      "Render kiểm tra chữ tràn và thứ tự đọc"
+    ],
+    "acceptance": "PPTX editable và preview",
+    "provenance": "scanny/python-pptx",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v2-local-ffmpeg-edit",
+    "kind": "local-workflow",
+    "version": 2,
+    "name": "ffmpeg edit",
+    "group": "video",
+    "keywords": "dựng video ffmpeg trim cut concat chuyển cảnh encode",
+    "steps": [
+      "Đọc metadata, chọn in/out trên bản sao",
+      "Chuẩn hóa kích thước, FPS và audio trước khi ghép",
+      "Xuất codec phù hợp, kiểm tra sync và duration bằng ffprobe"
+    ],
+    "acceptance": "Video master không mất đồng bộ",
+    "provenance": "FFmpeg/FFmpeg",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v2-local-frame-sequence",
+    "kind": "local-workflow",
+    "version": 2,
+    "name": "frame sequence",
+    "group": "film",
+    "keywords": "dựng video qua frame image sequence PNG FPS frame sequence",
+    "steps": [
+      "Đặt tên frame có số thứ tự, xác định FPS và kích thước",
+      "Kiểm tra frame thiếu/trùng và đồng nhất màu",
+      "Mã hóa bản nháp, dùng ffprobe kiểm tra thời lượng và FPS"
+    ],
+    "acceptance": "Video đúng frame count/FPS, không frame mất",
+    "provenance": "FFmpeg/FFmpeg",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v2-local-game-sprite",
+    "kind": "local-workflow",
+    "version": 2,
+    "name": "game sprite",
+    "group": "game",
+    "keywords": "sprite sheet game pixel art character hoạt hình frame",
+    "steps": [
+      "Thiết kế nhân vật gốc và lưới frame",
+      "Tạo idle/walk/action với pivot ổn định",
+      "Xuất sprite sheet và kiểm tra loop, alpha"
+    ],
+    "acceptance": "Sprite sheet gốc và metadata frame",
+    "provenance": "KDE/krita",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v2-local-game-ui",
+    "kind": "local-workflow",
+    "version": 2,
+    "name": "game ui",
+    "group": "game",
+    "keywords": "HUD menu settings game UI responsive",
+    "steps": [
+      "Liệt kê trạng thái gameplay và điều khiển",
+      "Thiết kế HUD gốc, pause và feedback",
+      "Kiểm tra resize, keyboard và gamepad nếu có"
+    ],
+    "acceptance": "Menu và HUD hoạt động theo test",
+    "provenance": "godotengine/godot",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v2-local-godot-prototype",
+    "kind": "local-workflow",
+    "version": 2,
+    "name": "godot prototype",
+    "group": "game",
+    "keywords": "game prototype Godot gameplay scene input physics",
+    "steps": [
+      "Xác định vòng lặp chơi và scene độc lập",
+      "Thêm input, collider và logic gốc theo thiết kế người dùng",
+      "Chạy test trạng thái, reset và lỗi biên"
+    ],
+    "acceptance": "Prototype gốc có acceptance checklist",
+    "provenance": "godotengine/godot",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v2-local-image-consistency",
+    "kind": "local-workflow",
+    "version": 2,
+    "name": "image consistency",
+    "group": "generative",
+    "keywords": "AI image consistency nhân vật gốc sản phẩm frame ảnh đồng nhất",
+    "steps": [
+      "Khóa reference do người dùng có quyền, seed và palette",
+      "Tạo theo shot, ghi điều kiện từng ảnh",
+      "Đánh giá consistency bằng quan sát và loại ảnh lỗi"
+    ],
+    "acceptance": "Bộ ảnh có manifest và review",
+    "provenance": "huggingface/diffusers",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v2-local-image-to-video-planning",
+    "kind": "local-workflow",
+    "version": 2,
+    "name": "image to video planning",
+    "group": "generative",
+    "keywords": "image to video AI tạo frame video chuyển động local",
+    "steps": [
+      "Lập shot timeline và keyframe đầu/cuối",
+      "Chọn mô hình video có quyền và phù hợp phần cứng; không auto tải",
+      "Preview ít frame, kiểm tra flicker và continuity rồi render theo lô"
+    ],
+    "acceptance": "Shot preview + tham số, chưa mặc định chạy model",
+    "provenance": "Comfy-Org/ComfyUI",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v2-local-infographic",
+    "kind": "local-workflow",
+    "version": 2,
+    "name": "infographic",
+    "group": "document",
+    "keywords": "infographic dữ liệu biểu đồ visual report",
+    "steps": [
+      "Xác định dữ liệu và đơn vị đúng",
+      "Đặt nhãn trực tiếp, tránh tỷ lệ gây hiểu nhầm",
+      "Xuất ảnh độ phân giải phù hợp, kiểm thử chữ nhỏ"
+    ],
+    "acceptance": "Infographic có nguồn dữ liệu",
+    "provenance": "python-pillow/Pillow",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v2-local-local-render-budget",
+    "kind": "local-workflow",
+    "version": 2,
+    "name": "local render budget",
+    "group": "commerce",
+    "keywords": "tối ưu chi phí GPU render RTX batch sản xuất video ảnh",
+    "steps": [
+      "Đo một job nhỏ, ghi VRAM và thời lượng",
+      "Chọn resolution preview, giới hạn worker và tránh offload đĩa",
+      "Chỉ tăng batch nếu hệ thống ổn định; lưu kết quả đo"
+    ],
+    "acceptance": "Benchmark thực tế và giới hạn tài nguyên",
+    "provenance": "blender/blender",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v2-local-motion-graphics",
+    "kind": "local-workflow",
+    "version": 2,
+    "name": "motion graphics",
+    "group": "video",
+    "keywords": "motion graphics kinetic typography text animation infographic video",
+    "steps": [
+      "Chọn hệ grid, nhịp và easing",
+      "Tạo animation theo scene riêng, render thử ngắn",
+      "Kiểm tra chữ không tràn khung và chuyển động dễ đọc"
+    ],
+    "acceptance": "Video motion graphic có source",
+    "provenance": "ManimCommunity/manim",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v2-local-pdf-export",
+    "kind": "local-workflow",
+    "version": 2,
+    "name": "pdf export",
+    "group": "document",
+    "keywords": "PDF export tài liệu LibreOffice ebook sản phẩm số",
+    "steps": [
+      "Giữ source và chỉ xuất vào thư mục mới",
+      "Kiểm tra font nhúng, khổ giấy và trang",
+      "Đọc lại PDF, so sánh số trang và text cần tìm"
+    ],
+    "acceptance": "PDF đọc được và source giữ nguyên",
+    "provenance": "libreoffice/core",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v2-local-product-commercial-shot",
+    "kind": "local-workflow",
+    "version": 2,
+    "name": "product commercial shot",
+    "group": "film",
+    "keywords": "quảng cáo sản phẩm cinematic shot packshot render",
+    "steps": [
+      "Xây shot hero, chi tiết và bối cảnh dùng thực tế",
+      "Đặt ánh sáng, camera và chuyển động phù hợp sản phẩm",
+      "So sánh silhouette, màu và thông số với sản phẩm thật"
+    ],
+    "acceptance": "Chuỗi frame hoặc shot render có provenance",
+    "provenance": "blender/blender",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v2-local-product-listing",
+    "kind": "local-workflow",
+    "version": 2,
+    "name": "product listing",
+    "group": "commerce",
+    "keywords": "ecommerce listing ảnh sản phẩm catalog Shopee SKU",
+    "steps": [
+      "Chuẩn hóa SKU, kích thước, ảnh và thông tin nguồn",
+      "Tạo bộ ảnh, tiêu đề và mô tả chính xác",
+      "Kiểm tra biến thể, giá, tồn kho và quyền ảnh trước đăng"
+    ],
+    "acceptance": "Listing package sẵn để duyệt",
+    "provenance": "python-pillow/Pillow",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v2-local-product-photo",
+    "kind": "local-workflow",
+    "version": 2,
+    "name": "product photo",
+    "group": "graphic",
+    "keywords": "ảnh sản phẩm ecommerce nền trắng crop resize",
+    "steps": [
+      "Giữ ảnh gốc và mã sản phẩm",
+      "Tách/cắt nền không làm sai màu hoặc thay đổi hàng hóa",
+      "Xuất ảnh vuông và ngang, kiểm tra biên ảnh và màu"
+    ],
+    "acceptance": "Bộ ảnh đúng SKU, không đánh lừa khách",
+    "provenance": "python-pillow/Pillow",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v2-local-product-pricing-sheet",
+    "kind": "local-workflow",
+    "version": 2,
+    "name": "product pricing sheet",
+    "group": "commerce",
+    "keywords": "chi phí sản xuất giá bán profit margin báo giá freelance",
+    "steps": [
+      "Ghi công sức, chi phí trực tiếp và chi phí giao dịch từ dữ liệu người dùng",
+      "Tính nhiều kịch bản, tách doanh thu/lợi nhuận",
+      "Đối chiếu công thức và xác định giả định chưa biết"
+    ],
+    "acceptance": "Bảng tính editable, không cam kết thu nhập",
+    "provenance": "libreoffice/core",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v2-local-production-qa",
+    "kind": "local-workflow",
+    "version": 2,
+    "name": "production qa",
+    "group": "commerce",
+    "keywords": "tự động hóa sản xuất nội dung batch pipeline kiểm tra chất lượng chi phí",
+    "steps": [
+      "Lập manifest đầu vào/đầu ra và phân quyền",
+      "Chạy từng batch nhỏ, lưu checksum và lỗi, không tự đăng",
+      "Kiểm tra tệp thiếu, thời lượng, chi phí compute, chuyển người duyệt"
+    ],
+    "acceptance": "Pipeline có checkpoint và báo cáo QA",
+    "provenance": "FFmpeg/FFmpeg",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v2-local-responsive-landing",
+    "kind": "local-workflow",
+    "version": 2,
+    "name": "responsive landing",
+    "group": "ui",
+    "keywords": "landing page chuyển đổi affiliate website responsive",
+    "steps": [
+      "Xác định lợi ích, bằng chứng và CTA",
+      "Thiết kế mobile-first, phần thông tin và giá rõ ràng",
+      "Đo tải, kiểm thử link và form bằng dữ liệu giả"
+    ],
+    "acceptance": "Trang responsive, link hoạt động, CTA trung thực",
+    "provenance": "penpot/penpot",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v2-local-short-form",
+    "kind": "local-workflow",
+    "version": 2,
+    "name": "short form",
+    "group": "video",
+    "keywords": "TikTok reels Shorts video dọc 9:16 hook CTA",
+    "steps": [
+      "Lập 1 hook, 1 giá trị, 1 CTA trung thực",
+      "Dựng nhịp nhanh vừa phải, giữ vùng caption an toàn",
+      "Xuất dọc và kiểm tra thoại, caption trên mobile"
+    ],
+    "acceptance": "Video dọc có phụ đề và thumbnail",
+    "provenance": "mltframework/shotcut",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v2-local-social-banner",
+    "kind": "local-workflow",
+    "version": 2,
+    "name": "social banner",
+    "group": "graphic",
+    "keywords": "poster banner social Facebook Instagram quảng cáo",
+    "steps": [
+      "Xác định tỷ lệ khung và CTA thực tế",
+      "Đặt phân cấp thị giác, khoảng cách và typography",
+      "Xuất từng tỷ lệ và kiểm tra đọc trên điện thoại"
+    ],
+    "acceptance": "Bộ banner đa tỷ lệ có source editable",
+    "provenance": "KDE/krita",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v2-local-storyboard",
+    "kind": "local-workflow",
+    "version": 2,
+    "name": "storyboard",
+    "group": "film",
+    "keywords": "storyboard dựng phim phân cảnh shot list kịch bản frame",
+    "steps": [
+      "Chia nội dung theo nhịp và mục tiêu từng shot",
+      "Vẽ khung cảnh, vị trí máy, chuyển động và thời lượng",
+      "Ghép animatic thô để kiểm tra continuity trước sản xuất"
+    ],
+    "acceptance": "Storyboard có shot ID, duration và shot list",
+    "provenance": "blender/blender",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v2-local-subtitles",
+    "kind": "local-workflow",
+    "version": 2,
+    "name": "subtitles",
+    "group": "video",
+    "keywords": "phụ đề caption SRT speech recognition transcript",
+    "steps": [
+      "Dùng audio quyền sở hữu hợp lệ, tách transcript",
+      "Sửa tên riêng, dấu câu, mốc thời gian thủ công",
+      "Xuất SRT, rà chồng lấn, độ dài dòng và đồng bộ"
+    ],
+    "acceptance": "SRT và transcript được kiểm tra",
+    "provenance": "openai/whisper",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v2-local-thumbnail",
+    "kind": "local-workflow",
+    "version": 2,
+    "name": "thumbnail",
+    "group": "graphic",
+    "keywords": "thumbnail YouTube cover ảnh bìa CTR",
+    "steps": [
+      "Chọn một chủ thể và thông điệp ngắn đúng nội dung",
+      "Tạo 2-3 biến thể có tương phản và vùng an toàn",
+      "Kiểm tra kích thước thu nhỏ và không dùng clickbait sai sự thật"
+    ],
+    "acceptance": "Thumbnail gốc và biến thể",
+    "provenance": "python-pillow/Pillow",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v2-local-timeline-edit",
+    "kind": "local-workflow",
+    "version": 2,
+    "name": "timeline edit",
+    "group": "video",
+    "keywords": "dựng phim video timeline edit proxy multiclip",
+    "steps": [
+      "Phân loại clip, tạo proxy nếu cần",
+      "Rough cut theo kịch bản, tinh chỉnh nhịp và âm lượng",
+      "Xuất bản xem thử, kiểm tra jump cut, continuity"
+    ],
+    "acceptance": "Timeline lưu được và bản preview",
+    "provenance": "KDE/kdenlive",
+    "status": "manual-review-only"
+  },
+  {
+    "id": "v2-local-ux-wireframe",
+    "kind": "local-workflow",
+    "version": 2,
+    "name": "ux wireframe",
+    "group": "ui",
+    "keywords": "UI UX wireframe giao diện app thiết kế",
+    "steps": [
+      "Định nghĩa tác vụ chính của người dùng",
+      "Dựng wireframe theo luồng, ưu tiên trạng thái lỗi và empty",
+      "Kiểm thử thao tác chính ở mobile và desktop"
+    ],
+    "acceptance": "Wireframe có luồng hành động",
+    "provenance": "penpot/penpot",
+    "status": "manual-review-only"
+  }
+]

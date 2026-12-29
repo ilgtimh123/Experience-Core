@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "mode": "public-reference-only",
+  "files": {
+    "taxonomy.json": "7fb38596cd4e5f38587f50c9b4244726be49b430d4ff25305047413638dcd8b7",
+    "v1.json": "155581b2be03da0932cff8e52487e5eae697e695418652c1f39efa56265ff2b1",
+    "v2.json": "4177bcb6130dbe83f350b524cc38eacfa4ee649272c1c1afdea9af0fe8bca37c",
+    "v3.json": "5610ddd2055f16aac51eb23a3863bd6d6c25d92fd0ba4bbf8e548e25122f17a3",
+    "v4.json": "8e92797883318760e419a265c3d72676df5812edc4e49d24e354702b4475ba02",
+    "v5.json": "86938d3416f631758af7bf7522588e8d2e663218c9c8ce30db494d761873cd81"
+  },
+  "records": 1798,
+  "external_references": 1539,
+  "local_workflows": 259,
+  "versions": {
+    "1": 593,
+    "2": 44,
+    "3": 38,
+    "4": 800,
+    "5": 323
+  },
+  "groups": 81,
+  "public_source_repositories": 41,
+  "excluded": {
+    "private_or_internal_v1": 4
+  }
+}
